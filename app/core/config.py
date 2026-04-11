@@ -4,6 +4,7 @@ class Settings(BaseSettings):
     DATABASE_URL: str
     APP_ENV: str = "development"
     SECRET_KEY: str
+    JWT_ALGORITHM: str = "HS256"
     
     GOOGLE_CLIENT_ID: str
     GOOGLE_CLIENT_SECRET: str
