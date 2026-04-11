@@ -1,5 +1,5 @@
 import uuid
-from sqlalchemy import String, Text, Date
+from sqlalchemy import String, Text, Date, ForeignKey
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from app.core.database import Base
 
@@ -35,10 +35,10 @@ class CourseTeacher(Base):
         String, primary_key=True, default=lambda: str(uuid.uuid4())
     )
     course_id: Mapped[str] = mapped_column(
-        String, nullable=False
+        String, ForeignKey("courses.id", ondelete="CASCADE"), nullable=False
     )
     user_id: Mapped[str] = mapped_column(
-        String, nullable=False
+        String, ForeignKey("users.id", ondelete="CASCADE"), nullable=False
     )
     role: Mapped[str] = mapped_column(
         String, nullable=False, default="owner"
