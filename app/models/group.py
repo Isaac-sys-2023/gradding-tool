@@ -2,8 +2,9 @@ import uuid
 from sqlalchemy import String, ForeignKey
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from app.core.database import Base
+from app.models.base import CreatedAtMixin
 
-class Group(Base):
+class Group(Base, CreatedAtMixin):
     __tablename__ = "groups"
 
     id: Mapped[str] = mapped_column(
@@ -22,7 +23,7 @@ class Group(Base):
     )
 
 
-class GroupMember(Base):
+class GroupMember(Base, CreatedAtMixin):
     __tablename__ = "group_members"
 
     id: Mapped[str] = mapped_column(

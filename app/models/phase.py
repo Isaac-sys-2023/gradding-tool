@@ -2,8 +2,9 @@ import uuid
 from sqlalchemy import String, Float, Integer, ForeignKey
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from app.core.database import Base
+from app.models.base import CreatedAtMixin, UpdatedAtMixin
 
-class Phase(Base):
+class Phase(Base, CreatedAtMixin, UpdatedAtMixin):
     __tablename__ = "phases"
 
     id: Mapped[str] = mapped_column(

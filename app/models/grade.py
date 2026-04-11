@@ -1,9 +1,10 @@
 import uuid
-from sqlalchemy import String, Float, ForeignKey, DateTime, func
+from sqlalchemy import String, Float, ForeignKey
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from app.core.database import Base
+from app.models.base import CreatedAtMixin, UpdatedAtMixin
 
-class Grade(Base):
+class Grade(Base, CreatedAtMixin, UpdatedAtMixin):
     __tablename__ = "grades"
 
     id: Mapped[str] = mapped_column(
@@ -19,9 +20,6 @@ class Grade(Base):
         String, ForeignKey("groups.id", ondelete="CASCADE"), nullable=True
     )
     score: Mapped[float] = mapped_column(Float, nullable=False, default=0.0)
-    updated_at: Mapped[str] = mapped_column(
-        DateTime, server_default=func.now(), onupdate=func.now()
-    )
 
     requirement: Mapped["Requirement"] = relationship(back_populates="grades")
     student: Mapped["Student | None"] = relationship(back_populates="grades")

@@ -2,8 +2,9 @@ import uuid
 from sqlalchemy import String, ForeignKey, DateTime, func
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from app.core.database import Base
+from app.models.base import CreatedAtMixin, UpdatedAtMixin
 
-class SubmissionStatus(Base):
+class SubmissionStatus(Base, CreatedAtMixin, UpdatedAtMixin):
     __tablename__ = "submission_statuses"
 
     id: Mapped[str] = mapped_column(
