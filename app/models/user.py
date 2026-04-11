@@ -2,8 +2,9 @@ import uuid
 from sqlalchemy import String
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from app.core.database import Base
+from app.models.base import CreatedAtMixin
 
-class User(Base):
+class User(Base, CreatedAtMixin):
     __tablename__ = "users"
     
     id: Mapped[str] = mapped_column(
