@@ -2,13 +2,14 @@ from app.core.config import settings
 from fastapi.responses import RedirectResponse
 import urllib.parse
 from typing import Annotated
-from sqlalchemy.orm import Session
+from sqlalchemy.ext.asyncio import AsyncSession
 from fastapi import Depends
 from app.core.database import get_db
 import httpx
 from app.models.user import User
 from app.auth.jwt import create_access_token
 from fastapi import APIRouter
+from sqlalchemy import select
 
 router = APIRouter()
 
@@ -28,7 +29,7 @@ async def login_google():
 @router.get("/google/callback")
 async def auth_google_callback(
     code: str, 
-    db: Annotated[Session, Depends(get_db)]
+    db: Annotated[AsyncSession, Depends(get_db)]
 ):
     token_url = "https://oauth2.googleapis.com/token"
     data = {
@@ -56,7 +57,8 @@ async def auth_google_callback(
     name = user_info.get("name")
     
     #TODO: reemplazar por repository
-    user_exists = db.query(User).filter(User.google_id == google_id).first()
+    result = await db.execute(select(User).where(User.google_id == google_id))
+    user_exists = result.scalar_one_or_none()
     
     if not user_exists:
         new_user = User(
@@ -65,8 +67,8 @@ async def auth_google_callback(
             name=name
         )
         db.add(new_user)
-        db.commit()
-        db.refresh(new_user)
+        await db.commit()
+        await db.refresh(new_user)
         user = new_user
     else:
         user = user_exists
