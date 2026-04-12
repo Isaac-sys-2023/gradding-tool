@@ -11,7 +11,7 @@ class CourseBase(BaseModel):
 class CourseCreate(CourseBase):
     pass
     
-class CourseResponse(BaseModel, CourseBase):
+class CourseResponse(CourseBase):
     id: str    
     created_at: datetime
     updated_at: datetime
