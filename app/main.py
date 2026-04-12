@@ -2,6 +2,7 @@ from fastapi import FastAPI
 from app.core.config import settings
 from starlette.middleware.sessions import SessionMiddleware
 from app.api.auth import router as auth_router
+from app.api.course import router as course_router
 
 app = FastAPI(
     title="Grading Tool",
@@ -12,6 +13,7 @@ app = FastAPI(
 app.add_middleware(SessionMiddleware, secret_key=settings.SECRET_KEY)
 
 app.include_router(auth_router, prefix="/auth", tags=["auth"])
+app.include_router(course_router, prefix="/courses", tags=["courses"])
 
 @app.get("/health")
 def health_check():
