@@ -31,5 +31,5 @@ class CourseRepository:
         return course
 
     async def delete(self, course: Course):
-        self.db.delete(course)
+        await self.db.delete(course)
         await self.db.commit()
