@@ -19,3 +19,12 @@ class StudentResponse(StudentBase):
 class StudentUpdate(StudentBase):
     name: Optional[str] = None    
     model_config = ConfigDict(from_attributes=True)
+    
+class StudentBulkCreateFromText(BaseModel):
+    text: str = Field(
+        description="Lista de estudiantes, una por línea. Formato: 'Nombre, email@ejemplo.com'",
+        examples=["Juan Perez, juan@email.com\nMaria Lopez,\nCarlos Mamani, carlos@email.com"]
+    )
+
+class StudentBulkCreateFromJSON(BaseModel):
+    students: list[StudentCreate]
