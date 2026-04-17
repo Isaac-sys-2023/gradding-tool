@@ -5,7 +5,7 @@ from fastapi import Depends, HTTPException, status
 from app.services.student_service import StudentService 
 from app.core.database import get_db
 from app.repositories.student_repository import StudentRepository
-from app.schemas.student import StudentCreate, StudentUpdate, StudentResponse
+from app.schemas.student import StudentCreate, StudentUpdate, StudentResponse, StudentBulkCreateFromText, StudentBulkCreateFromJSON
 from typing import List
 from app.exceptions.student import StudentNotFoundException, StudentNotInCourseException
 
@@ -82,3 +82,28 @@ async def delete_student(
         raise student_not_found_exception
     except StudentNotInCourseException:
         raise student_not_in_course_exception
+    
+
+@router.post("/import/text", status_code=201, response_model=List[StudentResponse])
+async def import_students_from_text(
+    course_id: str,
+    body: StudentBulkCreateFromText,
+    service: Annotated[StudentService, Depends(get_student_service)]
+):
+    """Importa estudiantes desde texto plano. Una línea por estudiante: 'Nombre, email'"""
+    try:
+        return await service.bulk_create_students_from_text(body.text, course_id)
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
+
+@router.post("/import/json", status_code=201, response_model=List[StudentResponse])
+async def import_students_from_json(
+    course_id: str,
+    body: StudentBulkCreateFromJSON,
+    service: Annotated[StudentService, Depends(get_student_service)]
+):
+    """Importa estudiantes desde JSON. Lista de objetos con name y email opcional."""
+    try:
+        return await service.bulk_create_students(body.students, course_id)
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
